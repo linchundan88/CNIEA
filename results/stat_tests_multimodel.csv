@@ -1,0 +1,6 @@
+﻿Scope,N,Test,Q,df,p_chi_square,p_permutation,p_Holm,Significant
+All questions,349,Friedman,42.8,3,2.66e-9,0.000100,0.000500,Yes
+Basic Knowledge,100,Cochran's Q,10.9,3,0.0125,0.0124,0.0372,Yes
+Related Professional Knowledge,100,Cochran's Q,2.00,3,0.572,0.721,0.721,No
+Professional Knowledge,100,Cochran's Q,27.6,3,4.39e-6,0.000100,0.000500,Yes
+Professional Practice Ability,49,Friedman,9.93,3,0.0192,0.0174,0.0372,Yes
