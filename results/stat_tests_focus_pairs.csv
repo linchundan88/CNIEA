@@ -5,12 +5,12 @@ All questions,349,Gemini-4-Carbon vs Qwen4-Max,Wilcoxon,-9.08,1.58e-7,7.91e-7,Ye
 Basic Knowledge,100,Gemini-4-Carbon vs Claude-Fable-5.2,McNemar,-5.00,0.180,0.719,No
 Basic Knowledge,100,Gemini-4-Carbon vs GPT-6.2 Astra,McNemar,-8.00,0.00781,0.0469,Yes
 Basic Knowledge,100,Gemini-4-Carbon vs Qwen4-Max,McNemar,-7.00,0.0391,0.195,No
-Related Professional Knowledge,100,Gemini-4-Carbon vs Claude-Fable-5.2,McNemar,-4.00,0.219,1.00,No
-Related Professional Knowledge,100,Gemini-4-Carbon vs GPT-6.2 Astra,McNemar,-2.00,0.625,1.00,No
-Related Professional Knowledge,100,Gemini-4-Carbon vs Qwen4-Max,McNemar,-3.00,0.375,1.00,No
-Professional Knowledge,100,Gemini-4-Carbon vs Claude-Fable-5.2,McNemar,-13.0,0.0106,0.0425,Yes
-Professional Knowledge,100,Gemini-4-Carbon vs GPT-6.2 Astra,McNemar,-18.0,7.63e-6,4.58e-5,Yes
-Professional Knowledge,100,Gemini-4-Carbon vs Qwen4-Max,McNemar,-17.0,7.63e-5,0.000381,Yes
+Related Specialized Knowledge,100,Gemini-4-Carbon vs Claude-Fable-5.2,McNemar,-4.00,0.219,1.00,No
+Related Specialized Knowledge,100,Gemini-4-Carbon vs GPT-6.2 Astra,McNemar,-2.00,0.625,1.00,No
+Related Specialized Knowledge,100,Gemini-4-Carbon vs Qwen4-Max,McNemar,-3.00,0.375,1.00,No
+Specialized Knowledge,100,Gemini-4-Carbon vs Claude-Fable-5.2,McNemar,-13.0,0.0106,0.0425,Yes
+Specialized Knowledge,100,Gemini-4-Carbon vs GPT-6.2 Astra,McNemar,-18.0,7.63e-6,4.58e-5,Yes
+Specialized Knowledge,100,Gemini-4-Carbon vs Qwen4-Max,McNemar,-17.0,7.63e-5,0.000381,Yes
 Professional Practice Ability,49,Gemini-4-Carbon vs Claude-Fable-5.2,Wilcoxon,-8.00,0.0695,0.278,No
 Professional Practice Ability,49,Gemini-4-Carbon vs GPT-6.2 Astra,Wilcoxon,-10.5,0.00993,0.0596,No
 Professional Practice Ability,49,Gemini-4-Carbon vs Qwen4-Max,Wilcoxon,-9.55,0.0103,0.0596,No

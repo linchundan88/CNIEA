@@ -1,5 +1,5 @@
 ﻿Subject,N,Q,df,p_chi_square,p_permutation,p_Holm,Significant
 Basic Knowledge,100,10.9,3,0.0125,0.0124,0.0248,Yes
-Related Professional Knowledge,100,3.89,3,0.274,0.348,0.348,No
-Professional Knowledge,100,28.7,3,2.53e-6,0.000100,0.000400,Yes
+Related Specialized Knowledge,100,3.89,3,0.274,0.348,0.348,No
+Specialized Knowledge,100,28.7,3,2.53e-6,0.000100,0.000400,Yes
 Professional Practice Ability,49,12.0,3,0.00738,0.00730,0.0219,Yes

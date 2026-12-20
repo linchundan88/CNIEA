@@ -86,14 +86,14 @@ UNIT_ORDER = {
 # 柱状图只用英文，避免 matplotlib 缺少中文字体
 UNIT_DISPLAY_NAMES = {
     '基础知识': 'Basic Knowledge',
-    '相关专业知识': 'Related Professional Knowledge',
-    '专业知识': 'Professional Knowledge',
+    '相关专业知识': 'Related Specialized Knowledge',
+    '专业知识': 'Specialized Knowledge',
     '专业实践能力': 'Professional Practice Ability',
     'Basic Knowledge': 'Basic Knowledge',
-    'Related Specialized Knowledge': 'Related Professional Knowledge',
-    'Related Professional Knowledge': 'Related Professional Knowledge',
-    'Specialized Knowledge': 'Professional Knowledge',
-    'Professional Knowledge': 'Professional Knowledge',
+    'Related Specialized Knowledge': 'Related Specialized Knowledge',
+    'Related Professional Knowledge': 'Related Specialized Knowledge',
+    'Specialized Knowledge': 'Specialized Knowledge',
+    'Professional Knowledge': 'Specialized Knowledge',
     'Professional Practice Ability': 'Professional Practice Ability',
 }
 
