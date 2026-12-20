@@ -1,0 +1,5 @@
+﻿Model,Weighting,Score,95% CI lower,95% CI upper
+Claude-Fable-5.2,Item-weighted (349 items),90.96,88.09,93.64
+Gemini-4-Carbon,Item-weighted (349 items),83.53,79.78,87.09
+GPT-6.2 Astra,Item-weighted (349 items),93.03,90.49,95.37
+Qwen4-Max,Item-weighted (349 items),92.61,89.76,95.14

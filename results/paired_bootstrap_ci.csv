@@ -1,0 +1,37 @@
+﻿Scope,Weighting,Model A,Model B,Mean diff (pp),95% CI lower,95% CI upper
+All questions,Item-weighted,Claude-Fable-5.2,Gemini-4-Carbon,7.43,3.77,11.26
+All questions,Item-weighted,Claude-Fable-5.2,GPT-6.2 Astra,-2.07,-4.75,0.58
+All questions,Item-weighted,Claude-Fable-5.2,Qwen4-Max,-1.65,-4.59,1.28
+All questions,Item-weighted,Gemini-4-Carbon,GPT-6.2 Astra,-9.5,-12.7,-6.39
+All questions,Item-weighted,Gemini-4-Carbon,Qwen4-Max,-9.08,-12.56,-5.7
+All questions,Item-weighted,GPT-6.2 Astra,Qwen4-Max,0.42,-1.55,2.41
+Overall (subject-weighted),Subject-weighted,Claude-Fable-5.2,Gemini-4-Carbon,7.5,3.84,11.22
+Overall (subject-weighted),Subject-weighted,Claude-Fable-5.2,GPT-6.2 Astra,-2.13,-4.84,0.57
+Overall (subject-weighted),Subject-weighted,Claude-Fable-5.2,Qwen4-Max,-1.64,-4.96,1.68
+Overall (subject-weighted),Subject-weighted,Gemini-4-Carbon,GPT-6.2 Astra,-9.63,-12.59,-6.66
+Overall (subject-weighted),Subject-weighted,Gemini-4-Carbon,Qwen4-Max,-9.14,-12.5,-5.82
+Overall (subject-weighted),Subject-weighted,GPT-6.2 Astra,Qwen4-Max,0.49,-1.51,2.51
+基础知识,Item-weighted,Claude-Fable-5.2,Gemini-4-Carbon,5.0,-0.91,10.87
+基础知识,Item-weighted,Claude-Fable-5.2,GPT-6.2 Astra,-3.0,-8.33,2.0
+基础知识,Item-weighted,Claude-Fable-5.2,Qwen4-Max,-2.0,-6.8,2.83
+基础知识,Item-weighted,Gemini-4-Carbon,GPT-6.2 Astra,-8.0,-13.4,-3.16
+基础知识,Item-weighted,Gemini-4-Carbon,Qwen4-Max,-7.0,-12.73,-1.89
+基础知识,Item-weighted,GPT-6.2 Astra,Qwen4-Max,1.0,-2.15,4.63
+相关专业知识,Item-weighted,Claude-Fable-5.2,Gemini-4-Carbon,4.0,0.0,9.18
+相关专业知识,Item-weighted,Claude-Fable-5.2,GPT-6.2 Astra,2.0,-1.96,6.19
+相关专业知识,Item-weighted,Claude-Fable-5.2,Qwen4-Max,1.0,-2.17,4.55
+相关专业知识,Item-weighted,Gemini-4-Carbon,GPT-6.2 Astra,-2.0,-6.32,1.89
+相关专业知识,Item-weighted,Gemini-4-Carbon,Qwen4-Max,-3.0,-7.84,1.03
+相关专业知识,Item-weighted,GPT-6.2 Astra,Qwen4-Max,-1.0,-4.63,2.17
+专业知识,Item-weighted,Claude-Fable-5.2,Gemini-4-Carbon,13.0,3.09,22.64
+专业知识,Item-weighted,Claude-Fable-5.2,GPT-6.2 Astra,-5.0,-11.11,0.89
+专业知识,Item-weighted,Claude-Fable-5.2,Qwen4-Max,-4.0,-11.36,2.68
+专业知识,Item-weighted,Gemini-4-Carbon,GPT-6.2 Astra,-18.0,-26.0,-10.11
+专业知识,Item-weighted,Gemini-4-Carbon,Qwen4-Max,-17.0,-25.74,-8.42
+专业知识,Item-weighted,GPT-6.2 Astra,Qwen4-Max,1.0,-3.37,5.32
+专业实践能力,Item-weighted,Claude-Fable-5.2,Gemini-4-Carbon,8.0,0.37,15.58
+专业实践能力,Item-weighted,Claude-Fable-5.2,GPT-6.2 Astra,-2.5,-8.38,3.97
+专业实践能力,Item-weighted,Claude-Fable-5.2,Qwen4-Max,-1.55,-10.91,7.87
+专业实践能力,Item-weighted,Gemini-4-Carbon,GPT-6.2 Astra,-10.5,-16.29,-4.41
+专业实践能力,Item-weighted,Gemini-4-Carbon,Qwen4-Max,-9.55,-17.07,-2.33
+专业实践能力,Item-weighted,GPT-6.2 Astra,Qwen4-Max,0.95,-3.94,5.84

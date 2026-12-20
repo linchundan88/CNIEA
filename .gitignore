@@ -1,0 +1,15 @@
+# never commit credentials
+.env
+.env.*
+
+# local artefacts
+__pycache__/
+*.pyc
+.screenshots/
+AGENTS.md
+
+# ad-hoc backups
+*_backup_*.py
+*_backup_*.csv
+*_backup_*.png
+datafiles/**/backup/

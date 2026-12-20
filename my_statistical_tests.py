@@ -75,6 +75,7 @@ from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 import numpy as np
 import pandas as pd
+from fractions import Fraction
 from scipy.stats import binomtest, chi2, rankdata, wilcoxon
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -83,6 +84,7 @@ if BASE_DIR not in sys.path:
 
 from libs.my_helper_exam import (
     answer_score_ratio,
+    answer_score_ratio_exact,
     get_option_letters,
     is_row_valid,
     normalize_answer,
@@ -114,7 +116,7 @@ MODEL_DISPLAY_NAMES = {
     'gemini-4-carbon': 'Gemini-4-Carbon',
     'gpt-6.2-astra': 'GPT-6.2 Astra',
     'qwen4-max': 'Qwen4-Max',
-    'claude-fable-5-2': 'Claude-Fable-5-2',
+    'claude-fable-5-2': 'Claude-Fable-5.2',
     'gpt-6.1-sol': 'GPT-6.1 Sol',
 }
 # 单元的考试顺序（中文、英文数据都适用），用于表格与图形排序
@@ -183,14 +185,15 @@ def list_result_files(results_dir, excluded=(), name_filter='', exclude_filter='
 
 
 def row_score(record):
-    """返回该行的 (得分比例 0~1, 是否完全答对)。"""
+    """返回该行的 (得分比例 0~1, 是否完全答对, 得分比例的 Fraction 精确值)。"""
     valid_letters = get_option_letters(record) or None
     truth = normalize_answer(record.get(TRUTH_COLUMN), valid_letters)
     if not truth:
         return None
     predicted = normalize_answer(record.get(PREDICT_COLUMN), valid_letters)
     ratio = answer_score_ratio(predicted, truth, valid_letters)
-    return ratio, int(bool(predicted) and predicted == truth)
+    ratio_exact = answer_score_ratio_exact(predicted, truth, valid_letters)
+    return ratio, int(bool(predicted) and predicted == truth), ratio_exact
 
 
 def load_scores(results_dir, excluded=(), name_filter='', exclude_filter=''):
@@ -217,6 +220,7 @@ def load_scores(results_dir, excluded=(), name_filter='', exclude_filter=''):
     raw_models = []
     score_columns = []
     exact_columns = []
+    fraction_columns = []
 
     for model, path in files:
         df = pd.read_excel(path)
@@ -247,24 +251,29 @@ def load_scores(results_dir, excluded=(), name_filter='', exclude_filter=''):
 
         scores = []
         exact = []
+        fractions = []
         for record in df.to_dict('records'):
             result = row_score(record)
             if result is None:
                 scores.append(0.0)
                 exact.append(0)
+                fractions.append(Fraction(0))
             else:
                 scores.append(result[0])
                 exact.append(result[1])
+                fractions.append(result[2])
 
         raw_models.append(model)
         score_columns.append(np.asarray(scores, dtype=float))
         exact_columns.append(np.asarray(exact, dtype=int))
+        fraction_columns.append(np.asarray(fractions, dtype=object))
 
     score_matrix = np.column_stack(score_columns)[valid_mask]
     exact_matrix = np.column_stack(exact_columns)[valid_mask]
+    fraction_matrix = np.column_stack(fraction_columns)[valid_mask]
     units = [units[index] for index in np.flatnonzero(valid_mask)]
     question_nos = [question_nos[index] for index in np.flatnonzero(valid_mask)]
-    return units, question_nos, raw_models, score_matrix, exact_matrix
+    return units, question_nos, raw_models, score_matrix, exact_matrix, fraction_matrix
 
 
 # ---------------------------------------------------------------- 检验方法
@@ -414,17 +423,22 @@ def mcnemar_exact(correct_a, correct_b):
 
 
 def wilcoxon_paired(score_a, score_b):
-    """配对 Wilcoxon 符号秩检验：返回 (A 更高的题数, B 更高的题数, 持平题数, p)。"""
-    score_a = np.asarray(score_a, dtype=float)
-    score_b = np.asarray(score_b, dtype=float)
-    diff = score_a - score_b
+    """配对 Wilcoxon 符号秩检验：返回 (A 更高的题数, B 更高的题数, 持平题数, p)。
 
-    higher_a = int(np.sum(diff > 1e-12))
-    higher_b = int(np.sum(diff < -1e-12))
-    ties = int(diff.size - higher_a - higher_b)
+    score_a / score_b 必须是 Fraction 序列（由 load_scores 的 fraction_matrix 提供）。
+    差值按有理数精确计算并判定并列，因此数学上相等的差值必然获得相同秩；若改用
+    浮点差值，1/3 与 2/6 之类的相等差值会被判为不等，改变并列数量与秩次，进而使
+    p 值偏离（见 README 与论文 Methods：差值按计分公式的精确分数排序）。
+    """
+    diff_exact = [Fraction(a) - Fraction(b) for a, b in zip(score_a, score_b)]
 
-    if not np.any(np.abs(diff) > 1e-12):
+    higher_a = sum(1 for d in diff_exact if d > 0)
+    higher_b = sum(1 for d in diff_exact if d < 0)
+    ties = len(diff_exact) - higher_a - higher_b
+
+    if higher_a == 0 and higher_b == 0:
         return higher_a, higher_b, ties, 1.0
+    diff = np.asarray([float(d) for d in diff_exact], dtype=float)
     try:
         p_value = float(wilcoxon(diff, zero_method='wilcox',
                                  alternative='two-sided').pvalue)
@@ -633,7 +647,7 @@ def main():
     excluded = [] if args.no_default_exclude else list(DEFAULT_EXCLUDED_MODELS)
     excluded += args.exclude or []
 
-    units, question_nos, raw_models, score_matrix, exact_matrix = load_scores(
+    units, question_nos, raw_models, score_matrix, exact_matrix, fraction_matrix = load_scores(
         args.results_dir, excluded, args.filter, args.exclude_filter)
     models = [display_model_name(model) for model in raw_models]
     n = len(question_nos)
@@ -753,6 +767,7 @@ def main():
     for scope_label, scope_mask in scopes:
         scope_scores = score_matrix[scope_mask]
         scope_exact = exact_matrix[scope_mask]
+        scope_fractions = fraction_matrix[scope_mask]
         scope_n = int(scope_mask.sum())
         binary = is_binary_scope(scope_scores)
         scope_rows = []
@@ -767,7 +782,7 @@ def main():
                     p_value = p_exact
                 else:
                     higher_a, higher_b, ties, p_value = wilcoxon_paired(
-                        scope_scores[:, i], scope_scores[:, j])
+                        scope_fractions[:, i], scope_fractions[:, j])
                     method = 'Wilcoxon'
                 score_diff = (scope_scores[:, i].mean() - scope_scores[:, j].mean()) * 100
                 scope_rows.append({

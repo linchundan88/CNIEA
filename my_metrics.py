@@ -73,7 +73,7 @@ MODEL_DISPLAY_NAMES = {
     'gemini-4-carbon': 'Gemini-4-Carbon',
     'gpt-6.2-astra': 'GPT-6.2 Astra',
     'qwen4-max': 'Qwen4-Max',
-    'claude-fable-5-2': 'Claude-Fable-5-2',
+    'claude-fable-5-2': 'Claude-Fable-5.2',
     'gpt-6.1-sol': 'GPT-6.1 Sol',
 }
 # 单元的考试顺序（中文、英文数据都适用），用于表格与图形排序

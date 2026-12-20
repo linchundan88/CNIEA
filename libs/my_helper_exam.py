@@ -15,6 +15,7 @@
 
 import math
 import re
+from fractions import Fraction
 
 # 本数据最多 11 个选项（A~K）；只有一个选项列非空，才算该选项存在
 OPTION_LETTERS = tuple('ABCDEFGHIJK')
@@ -307,3 +308,19 @@ def answer_score_ratio(predicted, correct, valid_letters=None):
     hits = len(selected & truth)
     misses = len(selected - truth)
     return max(0.0, (hits - misses) / len(truth))
+
+
+def answer_score_ratio_exact(predicted, correct, valid_letters=None):
+    """与 answer_score_ratio 口径完全相同，但返回 Fraction 精确值。
+
+    用于需要按“数学上相等的差值必须获得相同秩”排序的场合（如 Wilcoxon 符号秩
+    检验）：浮点表示会把 1/3 与 2/6 之类的相等差值算成不等，从而改变并列数量
+    与秩次，最终影响 p 值。分母为该题正确选项数，本数据最多 11。
+    """
+    truth = set(normalize_answer(correct, valid_letters))
+    if not truth:
+        return Fraction(0)
+    selected = set(normalize_answer(predicted, valid_letters))
+    hits = len(selected & truth)
+    misses = len(selected - truth)
+    return max(Fraction(0), Fraction(hits - misses, len(truth)))

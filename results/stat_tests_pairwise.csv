@@ -1,31 +1,31 @@
 ﻿Scope,N,ModelA,ModelB,Test,A_higher,B_higher,Ties,Mean_diff_pp,p_value,p_Holm,Significant
-All questions,349,Claude-Fable-5-2,Gemini-4-Carbon,Wilcoxon,44,16,289,+6.85,0.000364,0.00146,Yes
-All questions,349,Claude-Fable-5-2,GPT-6.2 Astra,Wilcoxon,13,23,313,-2.36,0.0976,0.293,No
-All questions,349,Claude-Fable-5-2,Qwen4-Max,Wilcoxon,14,26,309,-1.94,0.210,0.420,No
-All questions,349,Gemini-4-Carbon,GPT-6.2 Astra,Wilcoxon,8,44,297,-9.21,5.91e-8,3.55e-7,Yes
-All questions,349,Gemini-4-Carbon,Qwen4-Max,Wilcoxon,8,46,295,-8.79,5.30e-7,2.65e-6,Yes
+All questions,349,Claude-Fable-5.2,Gemini-4-Carbon,Wilcoxon,44,14,291,+7.43,7.39e-5,0.000295,Yes
+All questions,349,Claude-Fable-5.2,GPT-6.2 Astra,Wilcoxon,13,22,314,-2.07,0.134,0.403,No
+All questions,349,Claude-Fable-5.2,Qwen4-Max,Wilcoxon,14,25,310,-1.65,0.281,0.563,No
+All questions,349,Gemini-4-Carbon,GPT-6.2 Astra,Wilcoxon,7,44,298,-9.50,1.46e-8,8.76e-8,Yes
+All questions,349,Gemini-4-Carbon,Qwen4-Max,Wilcoxon,7,46,296,-9.08,1.58e-7,7.91e-7,Yes
 All questions,349,GPT-6.2 Astra,Qwen4-Max,Wilcoxon,12,14,323,+0.420,0.717,0.717,No
-Basic Knowledge,100,Claude-Fable-5-2,Gemini-4-Carbon,McNemar,7,2,91,+5.00,0.180,0.719,No
-Basic Knowledge,100,Claude-Fable-5-2,GPT-6.2 Astra,McNemar,2,5,93,-3.00,0.453,1.00,No
-Basic Knowledge,100,Claude-Fable-5-2,Qwen4-Max,McNemar,2,4,94,-2.00,0.688,1.00,No
+Basic Knowledge,100,Claude-Fable-5.2,Gemini-4-Carbon,McNemar,7,2,91,+5.00,0.180,0.719,No
+Basic Knowledge,100,Claude-Fable-5.2,GPT-6.2 Astra,McNemar,2,5,93,-3.00,0.453,1.00,No
+Basic Knowledge,100,Claude-Fable-5.2,Qwen4-Max,McNemar,2,4,94,-2.00,0.688,1.00,No
 Basic Knowledge,100,Gemini-4-Carbon,GPT-6.2 Astra,McNemar,0,8,92,-8.00,0.00781,0.0469,Yes
 Basic Knowledge,100,Gemini-4-Carbon,Qwen4-Max,McNemar,1,8,91,-7.00,0.0391,0.195,No
 Basic Knowledge,100,GPT-6.2 Astra,Qwen4-Max,McNemar,2,1,97,+1.00,1.00,1.00,No
-Related Professional Knowledge,100,Claude-Fable-5-2,Gemini-4-Carbon,McNemar,5,2,93,+3.00,0.453,1.00,No
-Related Professional Knowledge,100,Claude-Fable-5-2,GPT-6.2 Astra,McNemar,3,1,96,+2.00,0.625,1.00,No
-Related Professional Knowledge,100,Claude-Fable-5-2,Qwen4-Max,McNemar,2,1,97,+1.00,1.00,1.00,No
-Related Professional Knowledge,100,Gemini-4-Carbon,GPT-6.2 Astra,McNemar,2,3,95,-1.00,1.00,1.00,No
-Related Professional Knowledge,100,Gemini-4-Carbon,Qwen4-Max,McNemar,2,4,94,-2.00,0.688,1.00,No
+Related Professional Knowledge,100,Claude-Fable-5.2,Gemini-4-Carbon,McNemar,5,1,94,+4.00,0.219,1.00,No
+Related Professional Knowledge,100,Claude-Fable-5.2,GPT-6.2 Astra,McNemar,3,1,96,+2.00,0.625,1.00,No
+Related Professional Knowledge,100,Claude-Fable-5.2,Qwen4-Max,McNemar,2,1,97,+1.00,1.00,1.00,No
+Related Professional Knowledge,100,Gemini-4-Carbon,GPT-6.2 Astra,McNemar,1,3,96,-2.00,0.625,1.00,No
+Related Professional Knowledge,100,Gemini-4-Carbon,Qwen4-Max,McNemar,1,4,95,-3.00,0.375,1.00,No
 Related Professional Knowledge,100,GPT-6.2 Astra,Qwen4-Max,McNemar,2,3,95,-1.00,1.00,1.00,No
-Professional Knowledge,100,Claude-Fable-5-2,Gemini-4-Carbon,McNemar,18,6,76,+12.0,0.0227,0.0906,No
-Professional Knowledge,100,Claude-Fable-5-2,GPT-6.2 Astra,McNemar,2,8,90,-6.00,0.109,0.328,No
-Professional Knowledge,100,Claude-Fable-5-2,Qwen4-Max,McNemar,4,9,87,-5.00,0.267,0.534,No
+Professional Knowledge,100,Claude-Fable-5.2,Gemini-4-Carbon,McNemar,18,5,77,+13.0,0.0106,0.0425,Yes
+Professional Knowledge,100,Claude-Fable-5.2,GPT-6.2 Astra,McNemar,2,7,91,-5.00,0.180,0.539,No
+Professional Knowledge,100,Claude-Fable-5.2,Qwen4-Max,McNemar,4,8,88,-4.00,0.388,0.775,No
 Professional Knowledge,100,Gemini-4-Carbon,GPT-6.2 Astra,McNemar,0,18,82,-18.0,7.63e-6,4.58e-5,Yes
 Professional Knowledge,100,Gemini-4-Carbon,Qwen4-Max,McNemar,1,18,81,-17.0,7.63e-5,0.000381,Yes
 Professional Knowledge,100,GPT-6.2 Astra,Qwen4-Max,McNemar,3,2,95,+1.00,1.00,1.00,No
-Professional Practice Ability,49,Claude-Fable-5-2,Gemini-4-Carbon,Wilcoxon,14,6,29,+8.00,0.0698,0.279,No
-Professional Practice Ability,49,Claude-Fable-5-2,GPT-6.2 Astra,Wilcoxon,6,9,34,-2.50,0.293,0.878,No
-Professional Practice Ability,49,Claude-Fable-5-2,Qwen4-Max,Wilcoxon,6,12,31,-1.55,0.601,1.00,No
-Professional Practice Ability,49,Gemini-4-Carbon,GPT-6.2 Astra,Wilcoxon,6,15,28,-10.5,0.00906,0.0544,No
-Professional Practice Ability,49,Gemini-4-Carbon,Qwen4-Max,Wilcoxon,4,16,29,-9.55,0.00923,0.0544,No
+Professional Practice Ability,49,Claude-Fable-5.2,Gemini-4-Carbon,Wilcoxon,14,6,29,+8.00,0.0695,0.278,No
+Professional Practice Ability,49,Claude-Fable-5.2,GPT-6.2 Astra,Wilcoxon,6,9,34,-2.50,0.279,0.837,No
+Professional Practice Ability,49,Claude-Fable-5.2,Qwen4-Max,Wilcoxon,6,12,31,-1.55,0.616,1.00,No
+Professional Practice Ability,49,Gemini-4-Carbon,GPT-6.2 Astra,Wilcoxon,6,15,28,-10.5,0.00993,0.0596,No
+Professional Practice Ability,49,Gemini-4-Carbon,Qwen4-Max,Wilcoxon,4,16,29,-9.55,0.0103,0.0596,No
 Professional Practice Ability,49,GPT-6.2 Astra,Qwen4-Max,Wilcoxon,5,8,36,+0.952,0.944,1.00,No

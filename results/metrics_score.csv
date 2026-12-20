@@ -1,14 +1,14 @@
 ﻿Model,Subject,N,Mean score (%),95% CI lower (%),95% CI upper (%),Passed
-Claude-Fable-5-2,Basic Knowledge,100,93.0,88.0,98.0,Yes
-Claude-Fable-5-2,Related Professional Knowledge,100,97.0,93.0,100.0,Yes
-Claude-Fable-5-2,Professional Knowledge,100,87.0,80.0,93.0,Yes
-Claude-Fable-5-2,Professional Practice Ability,49,80.49,72.27,87.89,Yes
-Claude-Fable-5-2,Overall Average,349,89.37,86.32,92.23,Yes
+Claude-Fable-5.2,Basic Knowledge,100,93.0,88.0,98.0,Yes
+Claude-Fable-5.2,Related Professional Knowledge,100,97.0,93.0,100.0,Yes
+Claude-Fable-5.2,Professional Knowledge,100,88.0,81.0,94.0,Yes
+Claude-Fable-5.2,Professional Practice Ability,49,80.49,72.27,87.89,Yes
+Claude-Fable-5.2,Overall Average,349,89.62,86.58,92.45,Yes
 Gemini-4-Carbon,Basic Knowledge,100,88.0,81.0,94.0,Yes
-Gemini-4-Carbon,Related Professional Knowledge,100,94.0,89.0,98.0,Yes
+Gemini-4-Carbon,Related Professional Knowledge,100,93.0,88.0,97.02,Yes
 Gemini-4-Carbon,Professional Knowledge,100,75.0,66.0,83.0,Yes
 Gemini-4-Carbon,Professional Practice Ability,49,72.49,63.72,80.39,Yes
-Gemini-4-Carbon,Overall Average,349,82.37,78.77,85.81,Yes
+Gemini-4-Carbon,Overall Average,349,82.12,78.47,85.55,Yes
 GPT-6.2 Astra,Basic Knowledge,100,96.0,92.0,99.0,Yes
 GPT-6.2 Astra,Related Professional Knowledge,100,95.0,90.0,99.0,Yes
 GPT-6.2 Astra,Professional Knowledge,100,93.0,88.0,98.0,Yes

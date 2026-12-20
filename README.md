@@ -18,9 +18,7 @@
 | `my_predict.bat` | Windows 批处理入口。依次调用 Qwen4-Max、GPT-6.2 Astra、Gemini-4-Carbon 和 Claude-Fable-5-2 执行 `my_predict.py`，并将附加参数传递给预测脚本。 |
 | `my_metrics.py` | 成绩统计脚本。读取各模型预测结果，按真实考试规则计算各科目成绩和四门等权平均成绩，使用 bootstrap 估计 95% 置信区间，输出终端表格、`metrics_score.csv` 和 `metrics_score.png`。 |
 | `my_statistical_tests.py` | 模型间统计比较脚本。根据得分类型选用 Cochran's Q、Friedman、McNemar 或 Wilcoxon 符号秩检验，并结合置换检验与 Holm-Bonferroni 多重比较校正，输出统计表和 p 值图。 |
-| `_manuscript_final.docx` | 项目研究论文正文的定稿文档。 |
-| `_manuscript_backup.docx` | 项目研究论文正文的备份文档。 |
-| `_supplement_final.docx` | 项目研究论文补充材料的定稿文档。 |
+| `my_paired_bootstrap.py` | 配对 bootstrap 脚本。按题目组（cluster）重采样，输出各模型的题目等权总分及 95% 置信区间，以及两种加权口径（题目等权 / 科目等权）和各科目内的配对均值差及 95% 置信区间。 |
 
 ### `libs/`：公共代码
 
@@ -74,3 +72,19 @@
 | `results/stat_tests_cochran_subjects.csv` | 各考试单独进行的 Cochran's Q 检验结果，以是否完全答对作为二分类结局，并包含置换检验及 Holm 校正结果。 |
 | `results/stat_tests_pairwise.csv` | 全部题目和各科目的模型两两比较结果，包括 McNemar 或 Wilcoxon 符号秩检验、得分差、原始及 Holm 校正后 p 值和显著性结论。 |
 | `results/stat_tests_focus_pairs.csv` | 重点模型与其他模型的配对比较汇总，便于查看重点模型在全部题目及各科目中的得分差和统计显著性。 |
+
+#### 配对 bootstrap 结果
+
+| 文件 | 用途 |
+| --- | --- |
+| `results/item_weighted_overall.csv` | `my_paired_bootstrap.py` 生成的各模型题目等权总分（349 题等权）及按题目组重采样得到的 95% 置信区间。 |
+| `results/paired_bootstrap_ci.csv` | 各模型对在「全部题目（题目等权）」「四门平均（科目等权）」及各科目内的配对均值差与未做多重校正的 95% 置信区间。 |
+
+## 加权口径说明
+
+论文报告两种总加权口径，二者不等价（四科题量分别为 100、100、100、49）：
+
+- **科目等权（预设主要结局）**：每门先算平均得分，再对四门等权平均，对应 `my_metrics.py` 的 `Overall Average` 行与 eTable 1 的 `Overall Average` 行。
+- **题目等权**：349 题等权平均，对应 Table 1、Table 2 的 all-items 检验与 eTable 1 的 `Overall Average (item-weighted)` 行。
+
+置信区间的重抽样单位也不相同：科目得分与科目等权总分的 CI 按题目重采样（`my_metrics.py`）；题目等权总分与配对均值差的 CI 按题目组（cluster）重采样（`my_paired_bootstrap.py`），以处理共享题干或共享选项集题目的组内相依性。
